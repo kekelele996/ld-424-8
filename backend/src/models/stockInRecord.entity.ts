@@ -1,5 +1,6 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { ItemType, QCResult } from '../types/enums';
+import { Project } from './project.entity';
 import { Reagent } from './reagent.entity';
 
 @Entity('stock_in_records')
@@ -37,7 +38,14 @@ export class StockInRecord {
   @Column({ type: 'enum', enum: QCResult, default: QCResult.Skip })
   qcResult!: QCResult;
 
+  @Column({ nullable: true })
+  projectId?: string;
+
   @ManyToOne(() => Reagent, (reagent) => reagent.stockIns, { nullable: true, createForeignKeyConstraints: false })
   @JoinColumn({ name: 'itemId' })
   reagent?: Reagent;
+
+  @ManyToOne(() => Project, (project) => project.stockIns, { nullable: true })
+  @JoinColumn({ name: 'projectId' })
+  project?: Project;
 }

@@ -4,6 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { databaseConfig } from './config/database.config';
 import { ConsumableRoutesModule } from './routes/consumable.routes';
 import { InventoryCheckRoutesModule } from './routes/inventoryCheck.routes';
+import { ProjectConsumptionRoutesModule } from './routes/projectConsumption.routes';
+import { ProjectRoutesModule } from './routes/project.routes';
 import { ReagentRoutesModule } from './routes/reagent.routes';
 import { StockInRoutesModule } from './routes/stockIn.routes';
 import { UsageRoutesModule } from './routes/usage.routes';
@@ -23,6 +25,8 @@ import { ValidationMiddleware } from './middlewares/validation.middleware';
     StockInRoutesModule,
     UsageRoutesModule,
     InventoryCheckRoutesModule,
+    ProjectRoutesModule,
+    ProjectConsumptionRoutesModule,
   ],
 })
 export class AppModule implements NestModule {

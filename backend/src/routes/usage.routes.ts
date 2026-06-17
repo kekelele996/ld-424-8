@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuditLog } from '../models/auditLog.entity';
 import { Consumable } from '../models/consumable.entity';
+import { Project } from '../models/project.entity';
 import { Reagent } from '../models/reagent.entity';
 import { UsageRecord } from '../models/usageRecord.entity';
 import { UsageController } from '../controllers/usage.controller';
@@ -12,7 +13,7 @@ import { ReagentService } from '../services/reagent.service';
 import { UsageService } from '../services/usage.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([UsageRecord, Reagent, Consumable, AuditLog])],
+  imports: [TypeOrmModule.forFeature([UsageRecord, Reagent, Consumable, AuditLog, Project])],
   controllers: [UsageController],
   providers: [UsageService, ReagentService, ConsumableService, AuditService, AlertService],
 })

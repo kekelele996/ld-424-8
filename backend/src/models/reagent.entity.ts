@@ -47,6 +47,9 @@ export class Reagent {
   @Column({ nullable: true })
   msdsUrl?: string;
 
+  @Column('decimal', { precision: 12, scale: 2, default: 0 })
+  unitPrice!: number;
+
   @OneToMany(() => StockInRecord, (record) => record.reagent)
   stockIns!: StockInRecord[];
 

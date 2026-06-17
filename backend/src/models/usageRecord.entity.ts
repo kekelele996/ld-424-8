@@ -1,5 +1,6 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { ItemType, UsageStatus } from '../types/enums';
+import { Project } from './project.entity';
 import { Reagent } from './reagent.entity';
 
 @Entity('usage_records')
@@ -34,7 +35,14 @@ export class UsageRecord {
   @Column({ nullable: true })
   approverId?: string;
 
+  @Column({ nullable: true })
+  projectId?: string;
+
   @ManyToOne(() => Reagent, (reagent) => reagent.usages, { nullable: true, createForeignKeyConstraints: false })
   @JoinColumn({ name: 'itemId' })
   reagent?: Reagent;
+
+  @ManyToOne(() => Project, (project) => project.usages, { nullable: true })
+  @JoinColumn({ name: 'projectId' })
+  project?: Project;
 }
